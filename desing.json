@@ -1,0 +1,356 @@
+The user chose custom email/password auth, which falls under the "existing-login" recipe. Let me read that and the design guidelines.
+Action: read({"request":{"path":"/app/design_guidelines.json"}})
+Observation: /app/design_guidelines.json:
+1|{
+2|  "theme": "dark_by_default",
+3|  "archetype": "THE PERFORMANCE PRO / HIGH-END MODERN B2B SAAS",
+4|  "app_name": "CodePulse AI",
+5|  "tagline": "An AI-Assisted Real-Time Technical Interview and Engineering Evaluation Workspace",
+6|  "colors": {
+7|    "surfaces": [
+8|      {
+9|        "name": "page",
+10|        "kind": "solid",
+11|        "bg": "#0B132B",
+12|        "on_bg": "#F8FAFC",
+13|        "on_bg_muted": "#94A3B8",
+14|        "roles": {
+15|          "link": "#38BDF8",
+16|          "error": "#F87171",
+17|          "success": "#34D399",
+18|          "warning": "#FBBF24"
+19|        }
+20|      },
+21|      {
+22|        "name": "panel",
+23|        "kind": "solid",
+24|        "bg": "#111C3D",
+25|        "on_bg": "#F8FAFC",
+26|        "on_bg_muted": "#94A3B8",
+27|        "roles": {
+28|          "border": "#1E293B",
+29|          "hover_bg": "#16254F"
+30|        }
+31|      },
+32|      {
+33|        "name": "card_elevated",
+34|        "kind": "solid",
+35|        "bg": "#162248",
+36|        "on_bg": "#FFFFFF",
+37|        "on_bg_muted": "#94A3B8",
+38|        "roles": {
+39|          "border": "#223362",
+40|          "badge_bg": "#1E293B",
+41|          "badge_text": "#38BDF8"
+42|        }
+43|      },
+44|      {
+45|        "name": "nav_header",
+46|        "kind": "glass",
+47|        "contrast_against": "#0B132B",
+48|        "guarantee": "backdrop-blur-xl bg-[#0B132B]/80 border-b border-[#1E293B]/70 shadow-[0_4px_20px_rgba(0,0,0,0.4)]",
+49|        "on_bg": "#F8FAFC",
+50|        "on_bg_muted": "#94A3B8"
+51|      },
+52|      {
+53|        "name": "hero",
+54|        "kind": "gradient",
+55|        "contrast_against": "#0B132B",
+56|        "guarantee": "radial-gradient(circle at 50% 0%, rgba(37,99,235,0.18) 0%, rgba(11,19,43,0.95) 75%)",
+57|        "on_bg": "#FFFFFF",
+58|        "on_bg_muted": "#CBD5E1",
+59|        "roles": {
+60|          "code_glow": "#2563EB",
+61|          "cyan_accent": "#38BDF8"
+62|        }
+63|      },
+64|      {
+65|        "name": "auth_card",
+66|        "kind": "solid",
+67|        "bg": "#111C3D",
+68|        "on_bg": "#F8FAFC",
+69|        "on_bg_muted": "#94A3B8",
+70|        "roles": {
+71|          "border": "#223362",
+72|          "input_bg": "#0B132B",
+73|          "input_border": "#223362",
+74|          "input_focus_border": "#38BDF8"
+75|        }
+76|      },
+77|      {
+78|        "name": "stat_card",
+79|        "kind": "solid",
+80|        "bg": "#111C3D",
+81|        "on_bg": "#FFFFFF",
+82|        "on_bg_muted": "#94A3B8",
+83|        "roles": {
+84|          "accent_badge": "#1D4ED8",
+85|          "icon_bg": "rgba(37,99,235,0.15)",
+86|          "icon_fg": "#38BDF8"
+87|        }
+88|      },
+89|      {
+90|        "name": "empty_state",
+91|        "kind": "solid",
+92|        "bg": "#0E1838",
+93|        "on_bg": "#E2E8F0",
+94|        "on_bg_muted": "#94A3B8",
+95|        "roles": {
+96|          "dashed_border": "#223362"
+97|        }
+98|      }
+99|    ],
+100|    "accent": "#2563EB",
+101|    "on_accent": "#FFFFFF",
+102|    "brand_cyan": "#38BDF8",
+103|    "brand_deep_navy": "#0B132B",
+104|    "brand_electric_blue": "#2563EB"
+105|  },
+106|  "typography": {
+107|    "font_heading": "'Sora Variable', sans-serif",
+108|    "font_sans": "'Geist', -apple-system, BlinkMacSystemFont, sans-serif",
+109|    "font_mono": "'JetBrains Mono Variable', monospace",
+110|    "scale_px": {
+111|      "display": 56,
+112|      "h1": 44,
+113|      "h2": 32,
+114|      "h3": 22,
+115|      "body": 16,
+116|      "caption": 14
+117|    },
+118|    "rules": {
+119|      "headings": "font-bold tracking-tight text-white font-heading",
+120|      "display_hero": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]",
+121|      "subtitles": "text-lg sm:text-xl text-slate-300 leading-relaxed font-normal",
+122|      "body_copy": "text-base text-slate-400 leading-relaxed",
+123|      "labels": "text-xs font-semibold uppercase tracking-[0.15em] text-cyan-400"
+124|    }
+125|  },
+126|  "entry_surfaces": {
+127|    "/": "Hero with illuminated code evaluation simulation panel, dynamic glowing grid background, 5-card Bento feature grid, interactive how-it-works pipeline, and dark navy glassmorphic navigation header",
+128|    "/login": "Branded split auth surface — engineering positioning & security credibility panel on left, clean high-contrast credentials card on right",
+129|    "/register": "Branded split auth surface — platform capabilities and role overview panel on left, full registration form with role selector cards on right"
+130|  },
+131|  "visual_enhancers": {
+132|    "grid_pattern": "Subtle 32px dark grid lines overlay with opacity 0.07 (rgba(255,255,255,0.07)) to give an engineering IDE feel",
+133|    "code_preview_card": "Simulated live coding buffer with syntax highlighting tokens, pulse badge (e.g., 'Live Session • 120 FPS • AI Analysis Active'), AST evaluation chips, and real-time execution outputs",
+134|    "badge_styling": "Pill-shaped badges with subtle 1px border `border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-medium px-3 py-1`",
+135|    "button_styling": {
+136|      "primary": "rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium px-5 py-2.5 shadow-[0_0_20px_rgba(37,99,235,0.35)] transition-all duration-200 active:scale-[0.98]",
+137|      "secondary": "rounded-lg bg-[#111C3D] hover:bg-[#162248] border border-[#223362] hover:border-cyan-500/40 text-slate-200 font-medium px-5 py-2.5 transition-all duration-200",
+138|      "outline": "rounded-lg border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white px-4 py-2 transition-all duration-150"
+139|    }
+140|  },
+141|  "grids_and_layouts": {
+142|    "landing_features_bento": {
+143|      "type": "Bento Grid",
+144|      "classes": "grid grid-cols-1 md:grid-cols-12 gap-6",
+145|      "cards": [
+146|        {
+147|          "id": "online-interviews",
+148|          "span": "md:col-span-7",
+149|          "title": "Online Technical Interviews",
+150|          "description": "High-fidelity audio-video integrated with structured rubric evaluation and time-stamped milestone markers."
+151|        },
+152|        {
+153|          "id": "collaborative-coding",
+154|          "span": "md:col-span-5",
+155|          "title": "Collaborative Coding",
+156|          "description": "Sub-millisecond latency synchronized IDE with multi-language support, terminal I/O, and custom test harness."
+157|        },
+158|        {
+159|          "id": "automated-eval",
+160|          "span": "md:col-span-4",
+161|          "title": "Automated Code Evaluation",
+162|          "description": "Instant cyclomatic complexity calculation, memory profiling, and test case pass rates computed per keystroke."
+163|        },
+164|        {
+165|          "id": "ai-prediction",
+166|          "span": "md:col-span-4",
+167|          "title": "AI-Based Performance Prediction",
+168|          "description": "ML-driven engineering benchmark scoring candidate code hygiene, algorithmic efficiency, and problem decomposition."
+169|        },
+170|        {
+171|          "id": "interview-analytics",
+172|          "span": "md:col-span-4",
+173|          "title": "Interview Analytics",
+174|          "description": "Deep post-session transcripts, question distribution charts, and cohort percentile comparisons."
+175|        }
+176|      ]
+177|    },
+178|    "how_it_works_steps": [
+179|      {
+180|        "step": "01",
+181|        "title": "Schedule & Invite",
+182|        "description": "Interviewers configure role levels, select algorithmic problem sets, and generate secure single-use access links."
+183|      },
+184|      {
+185|        "step": "02",
+186|        "title": "Live Pair-Programming",
+187|        "description": "Collaborate in a shared workspace with live execution, audio/video, and interactive whiteboard support."
+188|      },
+189|      {
+190|        "step": "03",
+191|        "title": "AI Evaluation & Scorecard",
+192|        "description": "Automated code diagnostics, algorithmic time complexity analysis, and comprehensive feedback rubrics are compiled instantly."
+193|      }
+194|    ],
+195|    "dashboard_interviewer": {
+196|      "stats_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5",
+197|      "stats": [
+198|        {
+199|          "key": "total_interviews",
+200|          "label": "Total Interviews",
+201|          "icon": "CalendarCheck2",
+202|          "color": "from-blue-600/20 to-blue-500/5 text-blue-400"
+203|        },
+204|        {
+205|          "key": "upcoming_interviews",
+206|          "label": "Upcoming Interviews",
+207|          "icon": "Clock",
+208|          "color": "from-cyan-600/20 to-cyan-500/5 text-cyan-400"
+209|        },
+210|        {
+211|          "key": "completed_interviews",
+212|          "label": "Completed Interviews",
+213|          "icon": "CheckCircle2",
+214|          "color": "from-emerald-600/20 to-emerald-500/5 text-emerald-400"
+215|        },
+216|        {
+217|          "key": "total_candidates",
+218|          "label": "Total Candidates",
+219|          "icon": "Users",
+220|          "color": "from-indigo-600/20 to-indigo-500/5 text-indigo-400"
+221|        }
+222|      ],
+223|      "actions": "Create Interview modal with Title, Candidate Email, Date, Time, Difficulty Level, and Language selection",
+224|      "activity_section": "Recent interview activity stream with filtering tabs and rich empty states with call to action 'Schedule First Interview'"
+225|    },
+226|    "dashboard_student": {
+227|      "profile_card": "Top elevated panel displaying Student Name, Email, Registered Role Badge, Profile Completeness, and Assigned Candidate ID",
+228|      "sections_grid": "grid grid-cols-1 lg:grid-cols-3 gap-6",
+229|      "columns": [
+230|        {
+231|          "title": "Upcoming Interviews",
+232|          "span": "lg:col-span-2",
+233|          "description": "Chronological list of scheduled technical assessments with joining details and preparation checklists"
+234|        },
+235|        {
+236|          "title": "Interview Invitations",
+237|          "span": "lg:col-span-1",
+238|          "description": "Pending assessment invitations with Accept/Decline action buttons"
+239|        },
+240|        {
+241|          "title": "Completed Evaluations",
+242|          "span": "lg:col-span-2",
+243|          "description": "Historical interview summaries, overall scorecards, and AI evaluation feedback"
+244|        },
+245|        {
+246|          "title": "Recent Activity Log",
+247|          "span": "lg:col-span-1",
+248|          "description": "Timeline of assessment logins, code submissions, and feedback releases"
+249|        }
+250|      ]
+251|    }
+252|  },
+253|  "empty_states_spec": {
+254|    "interviewer_no_interviews": {
+255|      "icon": "CalendarPlus",
+256|      "title": "No Technical Interviews Scheduled",
+257|      "description": "You haven't scheduled any technical interviews yet. Create your first assessment room to generate candidate evaluation links.",
+258|      "cta": "Create Interview"
+259|    },
+260|    "interviewer_no_activity": {
+261|      "icon": "Activity",
+262|      "title": "No Recent Activity Recorded",
+263|      "description": "Live interview sessions, candidate evaluations, and AI scorecards will appear here as interviews conclude."
+264|    },
+265|    "student_no_upcoming": {
+266|      "icon": "CalendarX2",
+267|      "title": "No Upcoming Assessments",
+268|      "description": "You don't have any technical interviews scheduled at the moment. Invitations sent by interviewers will appear here.",
+269|      "action": "Check Invitations"
+270|    },
+271|    "student_no_completed": {
+272|      "icon": "FileCheck",
+273|      "title": "No Completed Evaluations Yet",
+274|      "description": "Your completed coding sessions, benchmark performance graphs, and feedback scorecards will be archived here."
+275|    },
+276|    "student_no_invitations": {
+277|      "icon": "Inbox",
+278|      "title": "No Pending Invitations",
+279|      "description": "All assessment invitations have been responded to. Check your registered email for upcoming scheduling links."
+280|    }
+281|  },
+282|  "image_urls": {
+283|    "hero_editor_mockup_bg": {
+284|      "url": "https://images.unsplash.com/photo-1733412505442-36cfa59a4240?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWVyJTIwY29kaW5nJTIwbGFwdG9wJTIwZGFyayUyMHNjcmVlbnxlbnwwfHx8fDE3OTY2MjIwMTd8MA&ixlib=rb-4.1.0&q=85",
+285|      "category": "hero_background_accent",
+286|      "description": "Dark programmer coding terminal with subtle luminescence"
+287|    },
+288|    "about_interview_feature": {
+289|      "url": "https://images.unsplash.com/photo-1629904853893-c2c8981a1dc5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHxzb2Z0d2FyZSUyMGRldmVsb3BlciUyMHRlY2huaWNhbCUyMGludGVydmlld3xlbnwwfHx8fDE3OTY2MjIwMTd8MA&ixlib=rb-4.1.0&q=85",
+290|      "category": "features_illustration",
+291|      "description": "Two software engineers collaborating on dual code monitors"
+292|    },
+293|    "developer_workspace": {
+294|      "url": "https://images.unsplash.com/photo-1692106979244-a2ac98253f6b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwyfHxwcm9ncmFtbWVyJTIwY29kaW5nJTIwbGFwdG9wJTIwZGFyayUyMHNjcmVlbnxlbnwwfHx8fDE3OTY2MjIwMTd8MA&ixlib=rb-4.1.0&q=85",
+295|      "category": "collaborative_coding_feature",
+296|      "description": "Clean engineering workstation running code editor"
+297|    }
+298|  },
+299|  "component_hierarchy": {
+300|    "layout_components": [
+301|      "frontend/src/components/layout/Navbar.tsx",
+302|      "frontend/src/components/layout/Footer.tsx",
+303|      "frontend/src/components/layout/DashboardLayout.tsx",
+304|      "frontend/src/components/layout/RoleProtectedRoute.tsx"
+305|    ],
+306|    "page_components": [
+307|      "frontend/src/pages/Home.tsx",
+308|      "frontend/src/pages/Login.tsx",
+309|      "frontend/src/pages/Register.tsx",
+310|      "frontend/src/pages/InterviewerDashboard.tsx",
+311|      "frontend/src/pages/StudentDashboard.tsx"
+312|    ],
+313|    "feature_components": [
+314|      "frontend/src/components/home/HeroSection.tsx",
+315|      "frontend/src/components/home/FeatureBentoGrid.tsx",
+316|      "frontend/src/components/home/HowItWorks.tsx",
+317|      "frontend/src/components/home/InteractiveCodeDemo.tsx",
+318|      "frontend/src/components/dashboard/StatCard.tsx",
+319|      "frontend/src/components/dashboard/EmptyState.tsx",
+320|      "frontend/src/components/dashboard/CreateInterviewDialog.tsx",
+321|      "frontend/src/components/dashboard/StudentProfileCard.tsx",
+322|      "frontend/src/components/dashboard/ActivityFeed.tsx"
+323|    ]
+324|  },
+325|  "motion": {
+326|    "framer_motion_usage": "Use motion.div for staggered section entrances, stat card count-up/reveal, and tab transitions",
+327|    "hover_effects": "Card subtle translate-y-1 with border glow enhancement `hover:border-cyan-500/30 hover:shadow-[0_8px_30px_rgba(37,99,235,0.15)]`",
+328|    "reduced_motion": "Ensure `motion` variants respect `prefers-reduced-motion`"
+329|  },
+330|  "accessibility": {
+331|    "contrast_ratio": "All body and label texts strictly adhere to >= 4.5:1 APCA/WCAG AA contrast against dark navy #0B132B / #111C3D surfaces",
+332|    "focus_rings": "Interactive elements must feature high-visibility focus indicators: `focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]`",
+333|    "data_testids": "Strict data-testid tagging on all interactive controls (buttons, inputs, links, tabs, dialogs)"
+334|  },
+335|  "instructions_to_main_agent": [
+336|    "1. Replace default fonts in `frontend/src/index.css` by importing `@fontsource-variable/sora` and `@fontsource-variable/jetbrains-mono` or `@fontsource/geist`.",
+337|    "2. Set the default dark theme in `frontend/index.html` by setting `<html class='dark'>` and maintaining the dark navy B2B SaaS palette (#0B132B base).",
+338|    "3. Build a cohesive branding for 'CodePulse AI': Logo with a Terminal/Pulse icon (`Terminal` + `Activity` icon blend from `lucide-react`) with cyan and electric blue styling.",
+339|    "4. Navigation bar: Brand logo ('CodePulse AI'), links (Home, Features, How It Works, About), right side: Login button (secondary/outline) and Register/Get Started button (primary electric blue with glow). When authenticated, show user name, role badge, dashboard link, and Logout button.",
+340|    "5. Landing Hero: Bold H1 'CodePulse AI', dynamic subtitle 'An AI-Assisted Real-Time Technical Interview and Engineering Evaluation Workspace', compelling description, CTA buttons 'Get Started' and 'Explore Features', and an interactive simulated IDE window featuring syntax-highlighted code, pulse latency badge, and live AI insights chip.",
+341|    "6. Bento Feature Grid: Exactly 5 features specified (Online Technical Interviews, Collaborative Coding, Automated Code Evaluation, AI-Based Performance Prediction, Interview Analytics).",
+342|    "7. How It Works Section: 3-step structured engineering pipeline with step indicators, connector lines, and clear visual summaries.",
+343|    "8. Footer: CodePulse AI brand info, navigation shortcuts, role portals, tech stack badges, and MCA project attribution.",
+344|    "9. Auth Pages (Login & Register): Clean, high-contrast, responsive split-screen or centered card with role selection cards (Interviewer vs Student with custom icons & descriptions), password strength/confirmation validation, and automatic role-based redirect upon login.",
+345|    "10. Role-based Route Protection: Interviewer dashboard at `/interviewer/dashboard` (or `/dashboard/interviewer`), Student dashboard at `/student/dashboard` (or `/dashboard/student`). If a Student tries to access Interviewer routes or vice-versa, redirect with appropriate message or auto-route to their respective dashboard.",
+346|    "11. Interviewer Dashboard: Welcome header with user's full name, 4 stat cards (Total Interviews, Upcoming, Completed, Total Candidates) computed from database/backend API, 'Create Interview' button opening a functional Dialog modal with form, and Recent Interview Activity with rich, non-empty and empty state handling.",
+347|    "12. Student Dashboard: Welcome header, Student Profile Card with name, email, Candidate ID and status, Upcoming Interviews section, Completed Interviews with evaluation metrics, Interview Invitations list, and Recent Activity log with dedicated empty states for each tab/card.",
+348|    "13. Backend Integration: FastAPI endpoints for auth (`/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`), interview management (`/api/interviews` list/create for interviewers, `/api/student/interviews` / invitations for students), and stats endpoints.",
+349|    "14. Seed Data: Provide a clean `seed.py` that seeds a sample Interviewer (`interviewer@codepulse.ai`) and sample Student (`student@codepulse.ai`) with hashed passwords, and mock interview entries so the dashboard can demonstrate both active states and empty states.",
+350|    "15. Test IDs: Every button, input, link, role selector, stat card, and navigation item MUST include meaningful `data-testid` attributes (e.g., `data-testid='login-submit-button'`, `data-testid='role-select-interviewer'`, `data-testid='create-interview-button'`)."
+351|  ]
+352|}
+353|
